@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Master Luis</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Master Luis"><title>Master Luis</title>
 <style>
 :root{--m:#ff3d8b;--o:#ff8a1f;--y:#ffd93d;--bg:#0a0a1f}
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ th{color:var(--y);font-weight:600}
 <div id="lock"><h3>Master</h3><input id="pw" type="password" autocomplete="current-password" placeholder="Passwort"><button id="go">Öffnen</button><div id="err"></div></div>
 <div id="out"></div>
 <script>
-const ENC={"s":"naQbVqGVF+ZT+pgoHbVgvA==","i":"9WJ20l6a/dRWCTjg","n":250000,"c":"wpHGzS1Lo7DfH5kq0JgldEKuwdufWtLez87tJPr/XRTz3B81LibmdyuS8F2RQEYXVbD7YlvkFPidDf62RFO4m3zunerbsiZBQ+hmtdy4dip9Y+MGA9BITambsh7OJ91b7cXKtpHGQVHjWBc5Y8UlgbZkofaf9JwbSGL23QGIZouFu3JC+3O0oJ5nbzpMD/EXVWNyAIF5b3raJNtqIpv5R2cFV4sd0soVRDKrtd/YZjCvLMsDZGlEJZGB1k2pCQuAE8ADQ48jcEz0sKoAwXwTkFHDtnP+mEV80f0y13p2OdFQgmA1RdC66pbwte4usfcIxYSPhX7lWR7Cp5SGc0KHFE5c30XFYPcqYger9QLLUanDXVGqBAm7wjvlkxsdLqxxzCahOcZlZUe7s8IeO7iIheMhF3fKIS7VdB4H5QiIWXpqWX+Tyz3pXnoG47lBM2aBBCcqskYIhw5FPErXjuOXqjvrR/ftHeIUdPppOZvoepqr2+yg"};
+const ENC={"s":"pW9S5TfsjB+69TICA4hO2A==","i":"Drrlo6whnCI1v39m","n":250000,"c":"GfgEhc04avIAPWvGIL9NOuO4bpdELfxI3O2Cp5p8W+F+tUWnmMFHwYv9WgdT8fOblX77qfq4DmJKyS5jwt52lPgJZTyLAVeP29qGwdkx+uBPer4jtc6BcFdSVzTIpRTh3V/wQNr1V/DxUgtQvPcSAAQGy5ob7A21+LOG0GD1a8pa5K7FmgFHA8CZbhu1hncMeAn2VHPuOc0VcEtAzeLnCRWOP0O6e3bFZzopaDPKl3LzqgFxUoXChQvTVNuXUp6IYq+35T46UNjsxd1ijMqYf5z+F0qlSkWkCZy2xE3tHy37c9AkRwNxbq4KMjsE/vKSDLcV6lYMQjbmNJT+lW74s/fHamurl/cb88IkMQFrVzyIAeu2iVUWbGWg3TL1oFaAbgkjeiAkkM5t5/PeVNrPZFk/YXkDGI3iKM9IC1NRcohSzS+giPwhfscL11nZQS0XE8/h9jkTFHjBhCuM/cHz6ncsntjyCPAC8R7MDIR81nqVv5ua"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function oeffnen(pw){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
@@ -28,12 +28,28 @@ async function oeffnen(pw){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.i)},k,b64(ENC.c));
   return new TextDecoder().decode(pt);
 }
+// Das Passwort bleibt im Browser des Geräts gespeichert (localStorage), damit die Seite
+// vom Home-Bildschirm ohne erneute Eingabe öffnet. Ohne Speicher (z. B. privates Fenster)
+// wird nur das Eingabefeld gezeigt.
+const MERKEN="masterPasswort";
+function speichern(pw){try{localStorage.setItem(MERKEN,pw);}catch(e){}}
+function gemerkt(){try{return localStorage.getItem(MERKEN)||"";}catch(e){return "";}}
+async function anzeigen(pw){
+  document.getElementById("out").innerHTML=await oeffnen(pw);
+  document.getElementById("lock").style.display="none";
+  document.getElementById("out").style.display="block";
+}
 document.getElementById("go").onclick=async()=>{
+  const pw=document.getElementById("pw").value;
   try{
-    document.getElementById("out").innerHTML=await oeffnen(document.getElementById("pw").value);
-    document.getElementById("lock").style.display="none";
-    document.getElementById("out").style.display="block";
+    await anzeigen(pw);
+    speichern(pw);
   }catch(e){document.getElementById("err").textContent="Passwort stimmt nicht.";}
 };
+(async()=>{
+  const pw=gemerkt();
+  if(!pw) return;
+  try{await anzeigen(pw);}catch(e){try{localStorage.removeItem(MERKEN);}catch(x){}}
+})();
 </script>
 </body></html>
