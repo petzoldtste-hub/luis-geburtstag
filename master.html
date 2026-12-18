@@ -20,7 +20,7 @@ th{color:var(--y);font-weight:600}
 <div id="lock"><h3>Master</h3><input id="pw" type="password" autocomplete="current-password" placeholder="Passwort"><button id="go">Öffnen</button><div id="err"></div></div>
 <div id="out"></div>
 <script>
-const ENC={"s":"q32d4JvYX2C5T7zhzqA4sg==","i":"nCTw6dAMnCgWstAb","n":250000,"c":"t+KNeGa3Qqb0YrAM0QU3RF2avUzBu9w0kWX8j9dAnTH33y/QbAwPFypQh8SI64NjhPpnJRhsnzlZgg2lsbZ8jgrd8DCVa4yVg8LYswXism0ODWwYPCE5sLECJDMJgDauIJVF1SAG8ZxUu8QDUbAZOHzf8uHa+BMFVqqEQDXMFuwRBXCTENaUHFiUCZ6CE+Kf3GuCXaUsca+yr00+tgd04M8yQIKmrRiAmzC+YqH7ceY598snvcP62nCz2emIxt+YpgAsnqOFM4Io3sYDi66AsNEsx3S+zPxmasevl0CohB/gE1gYfDrOKpg/FiJROiivxw9fL0sQh9VVd2q5r+idiFLvDc4x3OhQfwrm3FG2+KOj1ZlPRFLVwJhHk59Xiig20ro1XKrxZixUCdwRNYnzDfrNZi85SPazDXSo1ny2mmGch3hwjwiAbjdZJe50ARx+GNBuWR2Jx8VIIg/5ZwpuCFC0U0SiYK/qVbth72kfOpEdN/2F"};
+const ENC={"s":"naQbVqGVF+ZT+pgoHbVgvA==","i":"9WJ20l6a/dRWCTjg","n":250000,"c":"wpHGzS1Lo7DfH5kq0JgldEKuwdufWtLez87tJPr/XRTz3B81LibmdyuS8F2RQEYXVbD7YlvkFPidDf62RFO4m3zunerbsiZBQ+hmtdy4dip9Y+MGA9BITambsh7OJ91b7cXKtpHGQVHjWBc5Y8UlgbZkofaf9JwbSGL23QGIZouFu3JC+3O0oJ5nbzpMD/EXVWNyAIF5b3raJNtqIpv5R2cFV4sd0soVRDKrtd/YZjCvLMsDZGlEJZGB1k2pCQuAE8ADQ48jcEz0sKoAwXwTkFHDtnP+mEV80f0y13p2OdFQgmA1RdC66pbwte4usfcIxYSPhX7lWR7Cp5SGc0KHFE5c30XFYPcqYger9QLLUanDXVGqBAm7wjvlkxsdLqxxzCahOcZlZUe7s8IeO7iIheMhF3fKIS7VdB4H5QiIWXpqWX+Tyz3pXnoG47lBM2aBBCcqskYIhw5FPErXjuOXqjvrR/ftHeIUdPppOZvoepqr2+yg"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function oeffnen(pw){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
