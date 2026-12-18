@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Master Luis</title>
+<style>
+:root{--m:#ff3d8b;--o:#ff8a1f;--y:#ffd93d;--bg:#0a0a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,sans-serif;min-height:100vh;padding:20px 16px}
+#lock{max-width:340px;margin:18vh auto 0;text-align:center}
+#lock h3{color:var(--y);font-size:24px}
+#lock input{width:100%;padding:13px;border-radius:12px;border:2px solid #ffffff44;background:#ffffff14;color:#fff;font:inherit;font-size:16px;margin:12px 0;text-align:center}
+#lock button{padding:13px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--m),var(--o));color:#fff;font:600 16px system-ui;cursor:pointer}
+#err{min-height:22px;color:var(--y);font-size:14px;margin-top:10px}
+#out{display:none;max-width:720px;margin:0 auto}
+h2{color:var(--y)}
+.z{color:#ffffffaa;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff22;vertical-align:top}
+th{color:var(--y);font-weight:600}
+</style></head>
+<body>
+<div id="lock"><h3>Master</h3><input id="pw" type="password" autocomplete="current-password" placeholder="Passwort"><button id="go">Öffnen</button><div id="err"></div></div>
+<div id="out"></div>
+<script>
+const ENC={"s":"q32d4JvYX2C5T7zhzqA4sg==","i":"nCTw6dAMnCgWstAb","n":250000,"c":"t+KNeGa3Qqb0YrAM0QU3RF2avUzBu9w0kWX8j9dAnTH33y/QbAwPFypQh8SI64NjhPpnJRhsnzlZgg2lsbZ8jgrd8DCVa4yVg8LYswXism0ODWwYPCE5sLECJDMJgDauIJVF1SAG8ZxUu8QDUbAZOHzf8uHa+BMFVqqEQDXMFuwRBXCTENaUHFiUCZ6CE+Kf3GuCXaUsca+yr00+tgd04M8yQIKmrRiAmzC+YqH7ceY598snvcP62nCz2emIxt+YpgAsnqOFM4Io3sYDi66AsNEsx3S+zPxmasevl0CohB/gE1gYfDrOKpg/FiJROiivxw9fL0sQh9VVd2q5r+idiFLvDc4x3OhQfwrm3FG2+KOj1ZlPRFLVwJhHk59Xiig20ro1XKrxZixUCdwRNYnzDfrNZi85SPazDXSo1ny2mmGch3hwjwiAbjdZJe50ARx+GNBuWR2Jx8VIIg/5ZwpuCFC0U0SiYK/qVbth72kfOpEdN/2F"};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function oeffnen(pw){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.s),iterations:ENC.n,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.i)},k,b64(ENC.c));
+  return new TextDecoder().decode(pt);
+}
+document.getElementById("go").onclick=async()=>{
+  try{
+    document.getElementById("out").innerHTML=await oeffnen(document.getElementById("pw").value);
+    document.getElementById("lock").style.display="none";
+    document.getElementById("out").style.display="block";
+  }catch(e){document.getElementById("err").textContent="Passwort stimmt nicht.";}
+};
+</script>
+</body></html>
