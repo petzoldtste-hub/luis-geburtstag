@@ -20,7 +20,7 @@ th{color:var(--y);font-weight:600}
 <div id="lock"><h3>Master</h3><input id="pw" type="password" autocomplete="current-password" placeholder="Passwort"><button id="go">Öffnen</button><div id="err"></div></div>
 <div id="out"></div>
 <script>
-const ENC={"s":"UnRLWI+ZTQSVtBqehHKzRg==","i":"j5EmIElnQeGDw/gX","n":250000,"c":"//HxKnpdueUdrHwOsFcrcc+lXfFprDMRtOEDDHk0ZcfSqXmE03pnEBnVN3fDsiCt9c/3uxxvLVGYWTrDHZ22XDWdwj+JsSEliwSYBGsF8LmcEi5ghPGcC+ByTb9mt6HBc7EjigDBAKZADK9MDQXtDoSdu6ABCkH0fo8NSJFlEzuCvAAGMgz3PvKzFLkF9Jo4DmTrpefIZb3P/tt8tuVndW/6Wp5OdcmLpWDTnm0va9XyI1/5HCkERVqv/eY2IX3SP4GxAVs8thJheOgkNGwMUSb/dV9SFtGhlRHhkkZR+F1CkoMMf84TXO7/V4kDkeGEI6MXz6ZbriVCcYc1u+ce4qSCXToGgYVRbW5tQI6ArcBSUTlpT3HfXaEmPsthtOiAXH/rmXnKwgrXTteJ+t+w6E9/JNpabe3iQlPc1kVyqqMQ/iUhM7thTef46Gyg6icuP0wsU4nRQjalnE6Ftsli6HW0kI6mp0nCdhGizYvGumQ/ehFUYMumVg=="};
+const ENC={"s":"+4smK2xxT9+6PPBzBatdfQ==","i":"nK4aIVB7S0a9dYSi","n":250000,"c":"WQIw9XMuAzqH9pkTVhd4jf8CdmHQ5k+D+vWfnSguHwdln/apuyXh7xRUb9AA/P5AcACgy6pYt2NZu/ACcSe8FwU4nAPJbDocA1aLjwiY2jblOMfR3o/HaWz+XeUbRS9g3G50Lvnik4KoY+DW9BWiAzQNFGF7w5E+NNc6S0tpW/+tkUQDckX7PZuDHXku9oA116cf0x5OCCNTk7BpFlK9iYJh6a94fC2vYM3wcd1XmTnTPHcka1qBjXhWky8KX9iCnAeXWh9wLAY+SSiwogYTp0VcaZauZdW3fwr9n2q69+u0xN1zzqNUnQJIMkbwTbj+ccTVLy/ecGmYbbJp1ICoPcXMlsNbwJhPEIVulZ/8WeRaQzh6CRxcqxW4rUpS22NARhTCUARBrPGsQxsG3ziKpyhF3YD0D8a9ivkMXnXAGZUS+Ohm/w4m7vxBmOP4UN/upTaaaglxhghYrZAD9FsFdB6OC/sHWSrgNmaWxp/uVduIBrjs7FfZHrKRmDd66/wqtlzTsm2yQB95A3feNKt6dXsd7kuoz6HvsFHbiR6a6X9iQsGx0rEQNYjRa5q0DgmonzxLWflnu5SiX3foUN76K5it7QAPclaIxV4LTMEDpvSKQcJI2XkpCaNlrjGpTBezNps="};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function oeffnen(pw){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
